@@ -1,0 +1,25 @@
+name: A city's results look wrong
+description: You know the city, or have survey data, and the flows do not match
+body:
+  - type: markdown
+    attributes:
+      value: Flows are modelled, not surveyed. Reports like this are how the tool gets better.
+  - type: input
+    id: city
+    attributes:
+      label: City, cell size or zones
+      placeholder: "Chennai, 1 km grid"
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What looks wrong?
+      placeholder: Too few trips reach the IT corridor
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What are you comparing with?
+      description: A survey, counts, a report or local knowledge. Link it if it is public. Do not post data you are not allowed to share.

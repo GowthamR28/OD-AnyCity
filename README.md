@@ -1,5 +1,7 @@
 # OD-AnyCity
 
+[![Tests](https://github.com/GowthamR28/OD-AnyCity/actions/workflows/tests.yml/badge.svg)](https://github.com/GowthamR28/OD-AnyCity/actions/workflows/tests.yml)
+
 Commuting OD demand for any city in India, from satellite images and population, without a household survey.
 
 ![Modelled home to work trips in eight Indian cities, side by side](docs/cities.jpg)
@@ -86,12 +88,17 @@ python tools/prepare_city.py city --name City --od runs/city/od.npy --regions ru
 ## Tests
 
 ```
+pip install -r requirements-dev.txt
 python -m unittest discover -s tests -t .
 ```
 
 ```
 node --test tests/classes.test.mjs
 ```
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Comparing a city with real travel survey data would help most.
 
 ## Licence and credits
 

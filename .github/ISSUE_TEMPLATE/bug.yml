@@ -1,0 +1,36 @@
+name: Something is broken
+description: The tool crashed, showed an error or did something unexpected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it again
+      placeholder: |
+        1. Open Bengaluru
+        2. Upload a zone file
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: city
+    attributes:
+      label: City and zones
+      placeholder: "Pune, 2 km grid"
+  - type: input
+    id: system
+    attributes:
+      label: Browser and operating system
+      placeholder: "Chrome 150, Windows 11"
+  - type: textarea
+    id: log
+    attributes:
+      label: Error message or server log
+      description: Remove any API key first. Issues are public.
+      render: text
