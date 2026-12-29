@@ -1,0 +1,18 @@
+{
+ "name": "Mysuru",
+ "crs": "EPSG:32643",
+ "bounds": [
+  76.59841,
+  12.25339,
+  76.70565,
+  12.35503
+ ],
+ "kind": "grid",
+ "cells": 97,
+ "cell_km2": 1.0,
+ "population": 676775,
+ "participation": 0.3966,
+ "participation_source": "Census 2011, urban Karnataka",
+ "population_source": "WorldPop 2020",
+ "example": "97 Grid cells, 1 km"
+}

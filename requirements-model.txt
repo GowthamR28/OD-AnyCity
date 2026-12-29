@@ -1,0 +1,12 @@
+# Only for servers that set up new cities (tools/build_city.py and GlODGen).
+torch==2.14.1
+open_clip_torch==4.2.2
+rasterio==1.4.4
+pillow==12.3.0
+scipy==1.15.2
+scikit-learn==1.3.0
+matplotlib==3.10.9
+contextily==1.7.1
+osmnx==2.0.7
+tqdm==4.70.0
+huggingface_hub==1.33.0

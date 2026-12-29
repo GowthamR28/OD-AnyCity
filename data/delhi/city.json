@@ -1,0 +1,16 @@
+{
+ "name": "Delhi",
+ "crs": "EPSG:32643",
+ "bounds": [
+  76.83894,
+  28.40469,
+  77.34756,
+  28.87988
+ ],
+ "cells": 252,
+ "cell_km2": 6.25,
+ "population": 19526287,
+ "participation": 0.333,
+ "participation_source": "Census 2011 Delhi work participation rate",
+ "example": "27 Delhi subdistricts"
+}

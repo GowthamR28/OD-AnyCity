@@ -1,0 +1,17 @@
+{
+ "name": "Bengaluru",
+ "crs": "EPSG:32643",
+ "bounds": [
+  77.46128,
+  12.8326,
+  77.78434,
+  13.13993
+ ],
+ "cells": 739,
+ "cell_km2": 1.0,
+ "population": 13350977,
+ "participation": 0.4376,
+ "participation_source": "Census 2011 workers / population, 198 wards",
+ "population_source": "Census 2011 ward population, scaled to today",
+ "example": "198 BBMP wards"
+}

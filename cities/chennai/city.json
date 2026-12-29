@@ -1,0 +1,18 @@
+{
+ "name": "Chennai",
+ "crs": "EPSG:32644",
+ "bounds": [
+  80.13392,
+  12.85198,
+  80.3329,
+  13.23516
+ ],
+ "kind": "grid",
+ "cells": 933,
+ "cell_km2": 0.49,
+ "population": 6862175,
+ "participation": 0.4016,
+ "participation_source": "Census 2011, urban Tamil Nadu",
+ "population_source": "WorldPop 2020",
+ "example": "933 Grid cells, 0.7 km"
+}

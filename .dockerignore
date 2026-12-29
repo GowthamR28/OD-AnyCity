@@ -1,0 +1,8 @@
+*
+!requirements.txt
+!requirements-model.txt
+!tools
+!server
+!web
+!data
+**/__pycache__

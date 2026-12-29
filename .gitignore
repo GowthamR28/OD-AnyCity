@@ -1,0 +1,26 @@
+# Secrets. Never commit this one: it holds the Esri key.
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Cities set up on your own server. The six examples below are part of the repo.
+cities/*
+!cities/ahmedabad/
+!cities/chennai/
+!cities/coimbatore/
+!cities/jaipur/
+!cities/kolkata/
+!cities/mysuru/
+
+# Local notes and video working files
+.claude/
+.impeccable/
+AUDIT.md
+PRODUCT.md
+DESIGN.md
+video/

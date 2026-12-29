@@ -1,0 +1,18 @@
+{
+ "name": "Kolkata",
+ "crs": "EPSG:32645",
+ "bounds": [
+  88.24716,
+  22.46413,
+  88.48064,
+  22.68117
+ ],
+ "kind": "grid",
+ "cells": 52,
+ "cell_km2": 9.0,
+ "population": 12126863,
+ "participation": 0.3669,
+ "participation_source": "Census 2011, urban West Bengal",
+ "population_source": "WorldPop 2020",
+ "example": "52 Grid cells, 3 km"
+}

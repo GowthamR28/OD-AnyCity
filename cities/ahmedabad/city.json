@@ -1,0 +1,18 @@
+{
+ "name": "Ahmedabad",
+ "crs": "EPSG:32643",
+ "bounds": [
+  72.46293,
+  22.91301,
+  72.69719,
+  23.13007
+ ],
+ "kind": "grid",
+ "cells": 120,
+ "cell_km2": 4.0,
+ "population": 7182057,
+ "participation": 0.3573,
+ "participation_source": "Census 2011, urban Gujarat",
+ "population_source": "WorldPop 2020",
+ "example": "120 Grid cells, 2 km"
+}

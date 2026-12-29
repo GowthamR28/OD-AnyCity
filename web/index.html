@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desire Lines: commuting OD for Indian cities</title>
+<meta name="description" content="Upload or draw zones and see modelled commuting flows between them.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='3' fill='%231d2730'/%3E%3Cpath d='M3 15 15 6M3 9.500 15 6M8 17 15 6' stroke='%23f0a060' stroke-width='1.800'/%3E%3Ccircle cx='15' cy='6' r='2.800' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"terra-draw":"./vendor/terra-draw.js"}}</script>
+<script type="module" src="app.js"></script>
+</head>
+<body class="loading">
+<svg class="defs" width="0" height="0" aria-hidden="true">
+  <defs id="fades"></defs>
+  <symbol id="i-draw" viewBox="0 0 24 24"><path d="M6 8.500 9.500 18.500h8L20 8M8 6.200l8.200-.8"/><circle cx="6" cy="6.500" r="2"/><circle cx="18.500" cy="5.500" r="2"/><circle cx="8.500" cy="18.500" r="2"/><circle cx="18" cy="18.500" r="2"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15.500V4M7.500 8.500 12 4l4.500 4.500M4 15v3.500A1.500 1.500 0 0 0 5.500 20h13a1.500 1.500 0 0 0 1.500-1.500V15"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 4v11.500M7.500 11l4.500 4.500 4.500-4.500M4 15v3.500A1.500 1.500 0 0 0 5.500 20h13a1.500 1.500 0 0 0 1.500-1.500V15"/></symbol>
+  <symbol id="i-corridors" viewBox="0 0 24 24"><circle cx="5.500" cy="17.500" r="2.200"/><circle cx="18.500" cy="6.500" r="2.200"/><path d="M5.500 15.300C5.500 9 10 6.500 16.300 6.500M7.700 17.500c6.300 0 10.800-2.500 10.800-8.800"/></symbol>
+  <symbol id="i-zones" viewBox="0 0 24 24"><path d="M4 6.500 10 4l4.500 3L20 5v12.500L14.500 20 9 17l-5 2zM10 4 9 17M14.500 7v13M4 12.500l5.500-2 5 2.500L20 11"/></symbol>
+  <symbol id="i-matrix" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1.500"/><path d="M9.300 4v16M14.700 4v16M4 9.300h16M4 14.700h16"/></symbol>
+  <symbol id="i-summary" viewBox="0 0 24 24"><path d="M4 20h16M6.500 20v-5M10.200 20V6M13.900 20v-9M17.600 20v-4"/></symbol>
+  <symbol id="i-inputs" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3.500 19.500 7.700v8.600L12 20.500l-7.500-4.200V7.700zM4.500 7.700 12 12l7.500-4.300M12 12v8.500"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13L18.500 12z"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V5.500A1.500 1.500 0 0 1 5.500 4H9M15 4h3.500A1.500 1.500 0 0 1 20 5.500V9M20 15v3.500a1.500 1.500 0 0 1-1.500 1.500H15M9 20H5.500A1.500 1.500 0 0 1 4 18.500V15"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.500v13M5.500 12h13"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5.500 12h13"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m7.500 10 4.500 4.500 4.500-4.500"/></symbol>
+  <symbol id="i-wide" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></symbol>
+  <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6"/><path d="m15 15 5 5"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21c4.500-5 6.500-8.300 6.500-11a6.500 6.500 0 0 0-13 0c0 2.700 2 6 6.500 11z"/><circle cx="12" cy="10" r="2.300"/></symbol>
+  <symbol id="i-corner" viewBox="0 0 24 24"><path d="M6 18V8.500h9.500"/><rect x="4" y="6.500" width="4" height="4"/><rect x="15" y="6.500" width="4" height="4"/><rect x="4" y="16" width="4" height="4"/></symbol>
+</svg>
+
+<main>
+  <section class="stage" aria-label="Map. Zones can also be picked from the Zones table.">
+    <div id="map"></div>
+    <div id="tip" class="tip" hidden></div>
+  </section>
+
+  <header class="bar">
+    <div class="island place">
+      <h1 aria-label="Desire Lines"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 16 15 6M2 9 15 6M8 18 15 6"/><circle cx="15" cy="6" r="3"/></svg></h1>
+      <label class="city"><span class="sr">City</span><select id="city"></select></label>
+      <button class="icon" id="add" aria-label="Add a city" data-tip="Add a city" aria-expanded="false" aria-controls="builder"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+      <button class="sets" id="zoneset" popovertarget="sets" disabled><span>Loading zones</span><svg aria-hidden="true"><use href="#i-down"/></svg></button>
+    </div>
+    <div class="island row actions" role="group" aria-label="Zones and files">
+      <button class="icon" id="draw" aria-label="Draw zones" data-tip="Draw zones"><svg aria-hidden="true"><use href="#i-draw"/></svg></button>
+      <button class="icon" id="upload" aria-label="Upload zones" data-tip="Upload zones" popovertarget="uploads"><svg aria-hidden="true"><use href="#i-upload"/></svg></button>
+      <button class="icon" id="export" aria-label="Export" data-tip="Export" popovertarget="exports" disabled><svg aria-hidden="true"><use href="#i-export"/></svg></button>
+    </div>
+    <button class="island chip" id="b-chip" hidden></button>
+    <input type="file" id="file" accept=".geojson,.json,.kml,.gpkg,.zip" hidden>
+  </header>
+
+  <div id="drawbar" class="island drawbar" hidden>
+    <div class="seg" role="radiogroup" aria-label="Drawing mode">
+      <label><input type="radio" name="pen" value="polygon" checked><span><svg aria-hidden="true"><use href="#i-draw"/></svg>Draw</span></label>
+      <label><input type="radio" name="pen" value="select"><span><svg aria-hidden="true"><use href="#i-corner"/></svg>Edit corners</span></label>
+    </div>
+    <p id="drawhint"></p>
+    <button class="btn" id="draw-cancel">Close</button>
+    <button class="btn main" id="draw-done" disabled>Estimate trips</button>
+  </div>
+
+  <div class="tools">
+    <div class="island" id="mapkit" role="group" aria-label="Map view">
+      <button class="icon" id="zin" aria-label="Zoom in" data-tip="Zoom in"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+      <button class="icon" id="zout" aria-label="Zoom out" data-tip="Zoom out"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
+      <button class="icon" id="fit" aria-label="Fit all zones" data-tip="Fit all zones"><svg aria-hidden="true"><use href="#i-fit"/></svg></button>
+      <button class="icon" id="north" aria-label="Turn north up" data-tip="Turn north up" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.500 4 8.500H8z" fill="currentColor"/><path d="M8 12h8l-4 8.500z"/></svg></button>
+    </div>
+    <div class="island" id="motion" role="group" aria-label="Lines">
+      <button class="icon" id="tilt" aria-label="Show flows in 3D" data-tip="Show flows in 3D" aria-pressed="false"><svg aria-hidden="true"><use href="#i-cube"/></svg></button>
+      <button class="icon" id="play" aria-label="Pause movement" data-tip="Pause movement"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+    </div>
+  </div>
+
+  <section class="island legend" id="legend" aria-label="Legend" hidden>
+    <div id="status" aria-live="polite"></div>
+    <div class="seg modes" role="radiogroup" aria-label="What the map shows">
+      <label><input type="radio" name="mode" value="lines" checked><span>Lines</span></label>
+      <label><input type="radio" name="mode" value="prod"><span>Production</span></label>
+      <label><input type="radio" name="mode" value="attr"><span>Attraction</span></label>
+    </div>
+    <div id="zonal">
+      <ul id="heat" aria-label="Commuters a day in each zone"></ul>
+      <p id="heat-note"></p>
+      <div class="seg" role="radiogroup" aria-label="Measure">
+        <label><input type="radio" name="per" value="km" checked><span>Per km²</span></label>
+        <label><input type="radio" name="per" value="all"><span>Zone total</span></label>
+      </div>
+    </div>
+    <div id="classes" role="group" aria-label="Commuters a day on each corridor"></div>
+    <div class="cuts">
+      <select id="method" aria-label="How colour classes are cut"></select>
+      <select id="count" aria-label="Number of classes"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select>
+    </div>
+    <details id="layers">
+      <summary>Lines and shading<svg aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <label for="top" id="top-out"></label>
+        <input type="range" id="top" min="0" max="100">
+        <p id="top-share"></p>
+        <label for="shade">Shade zones by</label>
+        <select id="shade"><option value="jobs">Jobs per km²</option><option value="homes">Resident workers per km²</option><option value="">Nothing</option></select>
+        <div class="shades" id="shades"></div>
+        <p id="note"></p>
+        <p id="engine"></p>
+    </details>
+  </section>
+
+  <section class="island" id="inspect" aria-label="Selection" aria-live="polite"></section>
+
+  <aside class="island panel" id="panel" aria-labelledby="panel-title" hidden>
+    <div class="head"><h2 id="panel-title">Corridors</h2><p id="mini-read"></p><button class="icon" id="full" aria-label="Open the matrix with numbers" data-tip="Open the matrix with numbers"><svg aria-hidden="true"><use href="#i-wide"/></svg></button><button class="icon" id="p-close" aria-label="Close panel" data-tip="Close panel"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <label class="find"><svg aria-hidden="true"><use href="#i-find"/></svg><input id="find" type="search" placeholder="Find a zone" aria-label="Find a zone in the table" aria-keyshortcuts="/"></label>
+    <div id="table"></div>
+    <div id="p-matrix" class="mini" hidden><canvas id="mini" aria-hidden="true"></canvas></div>
+    <div id="p-summary" class="pane" hidden>
+      <dl class="facts" id="facts"></dl>
+      <div id="profile">
+        <h2 id="h-length">Trip length</h2>
+        <div class="bars" id="bars" aria-hidden="true"></div>
+        <div class="dual"><div class="track"></div>
+        <input type="range" id="kmin" aria-label="Shortest trip shown, km"><input type="range" id="kmax" aria-label="Longest trip shown, km">
+        </div>
+        <div class="axis" id="axis"></div>
+        <p class="muted" id="finding"></p>
+      </div>
+    </div>
+    <div id="p-inputs" class="pane" hidden>
+      <div class="field"><label for="part">Residents who work</label><span class="unit"><input type="number" id="part" min="20" max="60" step="1" aria-describedby="part-note part-err">%</span></div>
+      <p class="err" id="part-err" role="alert" hidden></p>
+      <p class="muted" id="part-note"></p>
+      <button class="link" id="reset-inputs" hidden>Restore the starting values</button>
+      <div id="jobs-set"></div>
+      <h2>Limits</h2>
+      <ul id="about"></ul>
+    </div>
+  </aside>
+  <aside class="island panel" id="drawlist" aria-label="Zones you have drawn" hidden></aside>
+
+  <aside class="island panel" id="builder" aria-labelledby="b-title" hidden>
+    <div class="head"><h2 id="b-title">Add a city</h2><p></p><button class="icon" id="b-close" aria-label="Close" data-tip="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="pane">
+      <ul id="b-jobs" aria-label="Cities being set up" hidden></ul>
+      <p class="muted" id="b-away" hidden>Cities are set up on the server, so you can close this page and come back.</p>
+      <p id="b-missing" class="now" hidden></p>
+      <form id="b-find">
+        <label for="b-q">City or town in India</label>
+        <div class="ask"><input id="b-q" type="search" autocomplete="off" maxlength="80"><button class="btn" id="b-search">Search</button></div>
+        <ul id="b-places" aria-live="polite"></ul>
+        <p class="muted">Or <button type="button" class="link" id="b-upload">upload its boundary or your own zones</button>.</p>
+      </form>
+      <form id="b-form" hidden>
+        <button type="button" class="link" id="b-back">Choose another place</button>
+        <div class="field"><label for="b-name">Name</label><input type="text" id="b-name" maxlength="60" autocomplete="off"></div>
+        <div id="b-areas" class="seg" role="radiogroup" aria-label="Area to model">
+          <label><input type="radio" name="b-area" value="edge" checked><span>City boundary</span></label>
+          <label><input type="radio" name="b-area" value="reach"><span>Distance from centre</span></label>
+        </div>
+        <div class="field" id="b-reach-row"><label for="b-reach">Distance from centre</label><span class="unit"><input type="number" id="b-reach" min="1" max="40" step="1" value="12">km</span></div>
+        <div id="b-ons" class="seg" role="radiogroup" aria-label="What the model runs on">
+          <label><input type="radio" name="b-on" value="zones"><span>Your zones</span></label>
+          <label><input type="radio" name="b-on" value="grid" checked><span>Square grid</span></label>
+        </div>
+        <div class="field" id="b-size-row"><label for="b-size">Grid cell size</label><span class="unit"><input type="number" id="b-size" min="0.3" max="10" step="0.1">km</span></div>
+        <p class="muted" id="b-size-note">Smaller cells show more detail and take longer. Any zones you upload later are filled from this grid.</p>
+        <div class="field" id="b-pop-row"><label for="b-pop">Population</label><select id="b-pop"></select></div>
+        <p id="b-plan" aria-live="polite"></p>
+        <div class="field"><label for="b-share">Residents who work</label><span class="unit"><input type="number" id="b-share" min="5" max="80" step="0.1">%</span></div>
+        <p class="muted" id="b-share-note"></p>
+        <button class="btn main" id="b-go" disabled>Set up city</button>
+        <p class="muted">It runs on the server, so you can close this page. Everyone who uses this server will be able to open the city.</p>
+      </form>
+      <p class="err" id="b-err" role="alert" hidden></p>
+    </div>
+  </aside>
+
+  <nav class="island" id="rail" aria-label="Panels">
+    <button class="icon" id="t-corridors" aria-label="Corridors" data-tip="Corridors" aria-expanded="false" aria-controls="panel"><svg aria-hidden="true"><use href="#i-corridors"/></svg></button>
+    <button class="icon" id="t-zones" aria-label="Zones" data-tip="Zones" aria-expanded="false" aria-controls="panel"><svg aria-hidden="true"><use href="#i-zones"/></svg></button>
+    <button class="icon" id="t-matrix" aria-label="OD matrix" data-tip="OD matrix" aria-expanded="false" aria-controls="panel"><svg aria-hidden="true"><use href="#i-matrix"/></svg></button>
+    <button class="icon" id="t-summary" aria-label="Totals and trip length" data-tip="Totals and trip length" aria-expanded="false" aria-controls="panel"><svg aria-hidden="true"><use href="#i-summary"/></svg></button>
+    <button class="icon" id="t-inputs" aria-label="Assumptions and limits" data-tip="Assumptions and limits" aria-expanded="false" aria-controls="panel"><svg aria-hidden="true"><use href="#i-inputs"/></svg></button>
+  </nav>
+
+  <section class="island sheet" id="sheet" aria-label="OD matrix" hidden>
+    <div class="sheetbar">
+      <div class="seg" role="radiogroup" aria-label="Cell size">
+        <label><input type="radio" name="cells" value="numbers" checked><span>Numbers</span></label>
+        <label><input type="radio" name="cells" value="fit"><span>Whole matrix</span></label>
+      </div>
+      <label class="order"><span>Order</span> <select id="order"><option value="west">West to east</option><option value="busy">Most trips</option><option value="name">Name</option><option value="file">Original order</option></select></label>
+      <p id="cell" aria-live="polite"></p>
+      <button class="icon" id="tomap" aria-label="Back to map" data-tip="Back to map"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="grid" id="grid" tabindex="0" role="application" aria-label="Matrix. Rows are home zones, columns are work zones. Arrow keys move between cells, Enter selects one."><div id="gsize"><canvas id="gc"></canvas></div></div>
+  </section>
+
+  <div id="busy" class="island busy" role="status" hidden></div>
+  <div id="alert" class="alert" role="alert" hidden><p></p><button class="icon" aria-label="Dismiss"><svg><use href="#i-close"/></svg></button></div>
+  <div class="drop" id="drop" hidden><p>Drop the zone file to estimate trips</p></div>
+</main>
+
+<div id="sets" popover class="menu"></div>
+<div id="uploads" popover class="menu text">
+  <h2>Upload your zones</h2>
+  <p>GeoJSON, KML, GeoPackage or a zipped shapefile, up to 25 MB. You can also drop the file on the map.</p>
+  <p>Zones outside the cities on this server can be set up as a new city. You can pick the field that holds the zone names afterwards.</p>
+  <button class="btn main" id="choose">Choose a file</button>
+</div>
+<div id="exports" popover class="menu">
+  <h2>Tables</h2>
+  <button data-export="matrix"><b>OD matrix</b><span id="x-matrix"></span></button>
+  <button data-export="pairs"><b>Origin and destination list</b><span>CSV</span></button>
+  <button data-export="totals"><b>Production and attraction</b><span>CSV</span></button>
+  <h2>For GIS</h2>
+  <button data-export="lines"><b>Desire lines on the map</b><span id="x-lines"></span></button>
+  <button data-export="zones"><b>Zones with trip totals</b><span>GeoJSON</span></button>
+  <h2>For a report</h2>
+  <button data-export="image"><b>Map with legend and source</b><span>PNG</span></button>
+  <button data-export="notes"><b>Inputs, method and limits</b><span>TXT</span></button>
+</div>
+
+</body>
+</html>

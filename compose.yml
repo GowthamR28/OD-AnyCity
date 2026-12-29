@@ -1,0 +1,22 @@
+services:
+  od-tool:
+    build: .
+    # To let people add cities: replace the line above with the block below, and uncomment the rest.
+    # build:
+    #   context: .
+    #   args: { MODEL: 1 }
+    # environment:
+    #   OD_MODEL_REPO: /model
+    #   ESRI_KEY: ${ESRI_KEY}   # read from .env beside this file
+    restart: unless-stopped
+    # Only the VM itself can reach this. The tool has no login: put a reverse proxy with
+    # HTTPS and access control in front before sharing it.
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - cities:/app/cities
+    #   - /path/to/generate-od-pubtools:/model:ro
+    mem_limit: 4g   # the model has not been measured inside Docker; raise this if a city stops part way
+
+volumes:
+  cities:

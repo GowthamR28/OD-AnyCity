@@ -1,0 +1,18 @@
+{
+ "name": "Coimbatore",
+ "crs": "EPSG:32643",
+ "bounds": [
+  76.85302,
+  10.89329,
+  77.07266,
+  11.11033
+ ],
+ "kind": "grid",
+ "cells": 120,
+ "cell_km2": 4.0,
+ "population": 1728864,
+ "participation": 0.4016,
+ "participation_source": "Census 2011, urban Tamil Nadu",
+ "population_source": "WorldPop 2020",
+ "example": "120 Grid cells, 2 km"
+}

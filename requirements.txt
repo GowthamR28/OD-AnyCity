@@ -1,0 +1,10 @@
+# Server only. The model itself (torch) is not needed to serve estimates.
+fastapi==0.143.0
+uvicorn==0.54.0
+python-multipart==0.0.32
+geopandas==1.1.4
+shapely==2.1.2
+numpy==1.26.4
+psutil==7.2.2
+requests==2.34.2
+pandas==2.3.3
